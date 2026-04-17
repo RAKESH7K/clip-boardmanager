@@ -30,8 +30,17 @@ def main():
             display.delete_clip(clipboard, int(parts[1]))
 
         elif cmd == "cap" and len(parts) == 2:
-            clipboard.capacity = int(parts[1])
-            display.show_message(f"capacity set to {parts[1]}")
+            try:
+                New_cap = int(parts[1])
+                if New_cap <= 0:
+                    display.show_message("capacity must be > 0 ")
+                clipboard.capacity = New_cap
+                while clipboard.size > clipboard.capacity:
+                        clipboard.remove_tail() 
+                display.show_message(f"capacity set to {New_cap}")
+            except ValueError:
+                display.show("invalid capacity value")
+
 
         elif cmd == "quit":
             print("Exiting Clipboard Manager. Goodbye!")
