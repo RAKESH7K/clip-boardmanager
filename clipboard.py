@@ -2,6 +2,7 @@ class Node:
     def __init__(self, data):
         self.data = data
         self.next = None
+        self.prev = None
     
 class linkedlist:
     def __init__(self, capacity=10):
@@ -18,26 +19,22 @@ class linkedlist:
             self.size += 1
         else:
             newnode.next = self.head
+            self.head.prev = newnode
             self.head = newnode
             self.size +=1
         if self.size > self.capacity:
             self.remove_tail()
 
     def remove_tail(self):
-        # Special case: only one node
-        if self.head == self.tail:
-            self.head = None
-            self.tail = None
-            self.size = 0
+        if self.tail == None:
             return
-        current = self.head
-        while current.next != self.tail:
-            current = current.next
-
-        # Remove tail
-        current.next = None
-        self.tail = current
-        self.size -= 1
+        if self.tail == self.head:
+            self.tail = None
+            self.head = None
+            return 
+        self.tail = self.tail.prev
+        self.tail.next = None
+        self.size =-1
         
     def delete_by_value(self, value):
         if self.head is None:
